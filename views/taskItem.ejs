@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Category</title>
+</head>
+<body>
+
+    <div style="background:#eee; padding:10px;">
+        <a href="/product">My Tasks</a> 
+        <a href="/category">Category</a> 
+        <a href="/auth/logout">Logout</a>
+    </div>
+    <hr>
+
+    <h2>Add Category</h2>
+
+    <form action="/category" method="post">
+        <input type="text" name="name" placeholder="Category Name">
+        <input type="text" name="description" placeholder="Description">
+        <button>Add</button>
+    </form>
+
+    <br><br>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Action</th>
+        </tr>
+
+        <% data.forEach(el => { %>
+        <tr>
+            <td><%= el.name %></td>
+            <td><%= el.description %></td>
+            <td>
+                <a href="/category/<%= el._id %>">Delete</a>
+            </td>
+        </tr>
+        <% }) %>
+    </table>
+
+</body>
+</html>
